@@ -12,37 +12,51 @@
      찍을 때마다 원창 시트(임시 저장)에 바로 저장 → 원창 웹앱으로 돌아가면 수량이 채워져 있어요 -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#F4F4F5;color:#141217;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#F4F4F6;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Arial,"Noto Sans KR",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 button{font-family:inherit;cursor:pointer}
-#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px)}
-.top{display:flex;align-items:center;gap:10px}
-.ib{width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid #E4E4E7;font-size:20px;color:#141217;flex:none}
-.tt{flex:1;min-width:0}.tt b{display:block;font-size:21px;font-weight:800}
-#sub{font-size:15px;font-weight:700;color:#5F0080;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#stage{flex:1;min-height:0;margin-top:12px;position:relative;border-radius:20px;overflow:hidden;background:#141217}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 14px)}
+.cd{background:#fff;border-radius:20px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px}
+.ib{width:46px;height:46px;border-radius:50%;background:#F4F4F6;border:0;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.ib svg{width:24px;height:24px}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:20px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sub{font-size:15px;font-weight:600;color:#8E8E93;margin-top:1px}
+.st{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:10px 6px;text-align:center}
+.st>div+div{border-left:1px solid #EEEEF2}
+.sl{font-size:14px;font-weight:600;color:#8E8E93}
+#sExp{font-size:19px;font-weight:800;color:#5F0080;margin-top:2px;white-space:nowrap}
+#sQn{font-size:34px;font-weight:900;color:#5F0080;line-height:1.05;letter-spacing:-1px}#sQn small{font-size:16px;color:#8E8E93;font-weight:700;letter-spacing:0;margin-left:2px}
+#stageW{flex:1;min-height:0;padding:8px;display:flex}
+#stage{flex:1;position:relative;border-radius:14px;overflow:hidden;background:#1F1F1F}
 #v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#box{position:absolute;left:50%;top:50%;width:62vw;height:62vw;max-width:280px;max-height:280px;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.32)}
-#msg{position:absolute;left:12px;right:12px;bottom:14px;color:#fff;font-size:16px;font-weight:700;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-#res{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
-#btns{margin-top:12px;display:flex;gap:10px}
-.b{height:58px;font-size:19px;font-weight:800;border-radius:14px;border:0}
-.bk{background:#141217;color:#fff}.bw{background:#fff;color:#141217;border:2px solid #141217}.bp{background:#5F0080;color:#fff}
-#sync{margin-top:8px;text-align:center;font-size:13px;color:#8A8A90;min-height:18px}
+#box{position:absolute;left:50%;top:50%;width:60vw;height:60vw;max-width:270px;max-height:270px;transform:translate(-50%,-50%);border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 2000px rgba(0,0,0,.3)}
+#msg{position:absolute;left:12px;right:12px;bottom:16px;color:#fff;font-size:18px;font-weight:700;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.6);line-height:1.45}
+#res{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:#fff}
+.tile{width:132px;height:132px;border-radius:36px;color:#fff;font-size:80px;font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:-2px}
+.rt{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.8px}
+.rs{font-size:19px;font-weight:700;color:#55545A;margin-top:8px;line-height:1.45}
+.rs b{color:#111}
+.pill{margin-top:18px;height:46px;padding:0 18px;border-radius:999px;background:#F4F4F6;border:0;color:#55545A;font-size:17px;font-weight:700}
+#btns{display:flex;gap:10px}
+.b{height:60px;font-size:20px;font-weight:800;border-radius:14px;border:0}
+.bp{background:#5F0080;color:#fff}.bw{background:#fff;color:#5F0080;border:1.5px solid #CFC6D6}.bd{background:#fff;color:#B42318;border:1.5px solid #F3C1C1}
+#sync{text-align:center;font-size:15px;font-weight:600;color:#8E8E93;min-height:20px;margin-top:-2px}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="top">
-    <button class="ib" id="back" aria-label="마감 보기">↩</button>
+  <div class="cd top">
+    <button class="ib" id="back" aria-label="마감 보기"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="tt"><b id="ttl">원창 QR 검수</b><div id="sub">불러오는 중…</div></div>
-    <button class="ib" id="snd" aria-label="소리 테스트" title="소리 테스트 (정답음 → 경고음)">🔊</button>
+    <button class="ib" id="snd" aria-label="소리 테스트" title="소리 테스트 (정답음 → 경고음)"><svg viewBox="0 0 24 24" fill="none" stroke="#5F0080" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a8.5 8.5 0 010 12"/></svg></button>
   </div>
-  <div id="stage">
+  <div class="cd st"><div><div class="sl">기준</div><div id="sExp">-</div></div><div><div class="sl">일치</div><div id="sQn">0<small>개</small></div></div></div>
+  <div class="cd" id="stageW"><div id="stage">
     <video id="v" playsinline muted></video>
     <div id="box"></div>
     <div id="msg"></div>
     <div id="res"></div>
-  </div>
+  </div></div>
   <div id="btns"></div>
   <div id="sync"></div>
 </div>
@@ -53,7 +67,7 @@ var $=function(i){return document.getElementById(i)};
 var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var P={};location.search.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)P[decodeURIComponent(kv.slice(0,i))]=decodeURIComponent(kv.slice(i+1).replace(/\+/g,' '))});
 var API=P.u||'',TK=P.t||'';
-var ST={pf:'D',exp:'',qn:0,tot:0,jeji:0,rnd:'',ho:'',st:'load',block:0,undo:0,cam:null},PAT={D:/^D-\d+$/,T:/^T-\d+$/};
+var ST={pf:'D',exp:'',qn:0,tot:0,jeji:0,rnd:'',ho:'',st:'load',block:0,undo:0,cam:null};
 
 /* ---------- 원창 웹앱과 주고받기 (JSONP) ---------- */
 var JN=0;
@@ -66,8 +80,8 @@ function api(op,q,ok,fail){if(!API||!TK){fail&&fail('주소가 맞지 않아요 
 /* 저장: 찍을 때마다 바로 · 순서대로 · 실패하면 3초 뒤 다시 */
 var SV={want:0,busy:0,tm:0};
 function save(){SV.want++;pump()}
-function pump(){if(SV.busy||!SV.want)return;SV.busy=1;var my=SV.want;syncTx('저장 중…','#8A8A90');
-  api('save',{qn:ST.qn,code:ST.exp||''},function(r){SV.busy=0;if(SV.want===my){SV.want=0;ST.tot=r.tot;ST.jeji=r.jeji;sub();syncTx('✓ 원창 시트에 저장됨 · 일치 '+r.qn+'개','#1D7B3A')}pump()},
+function pump(){if(SV.busy||!SV.want)return;SV.busy=1;var my=SV.want;syncTx('저장 중…','#8E8E93');
+  api('save',{qn:ST.qn,code:ST.qn?ZN(ST.pf):''},function(r){SV.busy=0;if(SV.want===my){SV.want=0;ST.tot=r.tot;ST.jeji=r.jeji;sub();syncTx('✓ 원창 시트에 저장됨','#1D7B3A')}pump()},
     function(e){SV.busy=0;syncTx('저장 안 됨 · 다시 보내는 중 ('+e+')','#B42318');clearTimeout(SV.tm);SV.tm=setTimeout(pump,3000)})}
 function syncTx(t,c){var e=$('sync');e.textContent=t;e.style.color=c}
 
@@ -78,37 +92,39 @@ function sOk(){try{if(AC){tone(1046,0,0.12);tone(1568,0.11,0.2)}}catch(e){}try{n
 function sBad(){try{if(AC){tone(220,0,0.22,'square',0.16);tone(220,0.3,0.3,'square',0.16)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,80,220])}catch(e){}}
 document.addEventListener('touchstart',sInit,{passive:true});document.addEventListener('click',sInit);
 
-/* ---------- 판정 ---------- */
-function norm(raw){var pf=ST.pf,t=String(raw||'').toUpperCase().replace(/\s+/g,' ').trim();if(PAT[pf].test(t))return t;var m=t.match(new RegExp('(?:^|[^A-Z])'+pf+' ?[-_.]? ?(\\d{1,5})(?!\\d)'));return m?pf+'-'+m[1]:''}
-function judge(raw){var v=String(raw||'').trim().toUpperCase(),k=norm(v);return {ok:!!k&&(!ST.exp||k===ST.exp),k:k,raw:v}}
+/* ---------- 판정 ----------
+ * QR 안이 'D-003'처럼 번호든 'D권역 원창' 글자든, 그 권역이면 'D권역 원창'으로 봐요
+ * 일치 = 이 차 권역(D 직발은 D, T막차는 T)과 같은 권역 원창 QR · 일치만 +1 */
+var ZN=function(z){return z+'권역 원창'};
+function zoneOf(raw){var t=String(raw||'').toUpperCase().replace(/\s+/g,' ').trim(),m=t.match(/(?:^|[^A-Z])([A-Z]) ?권역/)||t.match(/^([A-Z])-\d{1,5}$/)||t.match(/(?:^|[^A-Z])([A-Z]) ?[-_.] ?\d{1,5}(?!\d)/);return m?m[1]:''}
+function judge(raw){var v=String(raw||'').trim(),z=zoneOf(v);return {ok:z===ST.pf,z:z,raw:v}}
 function label(){return ST.rnd+'회차 · '+(ST.ho==='T'?'T막차':ST.ho+'호차')}
-function sub(){var t=ST.tot,q=ST.qn;$('sub').textContent=label()+(ST.exp?' · '+ST.exp:'')+' · 일치 '+q+'개'+(t!==q?' (전체 '+t+')':'')}
+function sub(){$('sub').textContent=label()+(ST.tot!==ST.qn?' · 제지 포함 전체 '+ST.tot:'');$('sExp').textContent=ZN(ST.pf);$('sQn').innerHTML=ST.qn+'<small>개</small>'}
 function btns(h){$('btns').innerHTML=h}
-function panel(bg,html){var r=$('res');r.style.display='flex';r.style.background=bg;r.innerHTML=html;$('box').style.display='none';$('msg').textContent=''}
+function panel(html){var r=$('res');r.style.display='flex';r.innerHTML=html;$('box').style.display='none';$('msg').textContent=''}
 function scanSt(){ST.st='scan';var r=$('res');r.style.display='none';r.innerHTML='';$('box').style.display='block';$('msg').style.color='#fff';
   $('msg').textContent=ST.cam===false?'':(ST.block?'다음 파레트 QR을 네모 안에 비춰 주세요':'QR 하나만 네모 안에 맞춰 주세요');
-  btns('<button class="b bk" disabled style="flex:2;opacity:.9">스캔 중…</button><button class="b bw" id="bSum" style="flex:1">마감</button>');$('bSum').onclick=sumSt;sub()}
+  btns('<button class="b bp" disabled style="flex:2;opacity:.45">스캔 중…</button><button class="b bw" id="bSum" style="flex:1">마감</button>');$('bSum').onclick=sumSt;sub()}
 function hit(raw){if(ST.st!=='scan')return;var j=judge(raw);
-  if(j.ok){ST.st='ok';ST.undo=1;if(!ST.exp)ST.exp=j.k;ST.qn++;ST.tot++;save();sOk();
-    panel('#E8F6EE','<button id="bUn" style="position:absolute;top:12px;left:12px;height:40px;padding:0 12px;border-radius:12px;background:#fff;border:1px solid #9FD8B4;color:#1D7B3A;font-size:14px;font-weight:700">↶ 방금 1개 취소</button>'
-      +'<div style="width:150px;height:150px;border:22px solid #1D7B3A;border-radius:50%"></div><div style="font-size:24px;font-weight:800;color:#1D7B3A;margin-top:16px">'+esc(j.k)+' 일치 · +1</div><div style="font-size:15px;color:#55545A;margin-top:6px">일치 <b id="okN" style="font-size:44px;color:#141217;vertical-align:-6px">'+ST.qn+'</b> 개</div>');
+  if(j.ok){ST.st='ok';ST.undo=1;ST.exp=ZN(ST.pf);ST.qn++;ST.tot++;save();sOk();
+    panel('<div class="tile" style="background:#16794A">'+ST.pf+'</div><div class="rt" style="color:#1D7B3A">일치 +1</div><div class="rs">'+ZN(ST.pf)+' · <b>'+ST.qn+'개</b></div><button class="pill" id="bUn">↶ 방금 1개 취소</button>');
     $('bUn').onclick=undo;
-    btns('<button class="b bk" id="bNx" style="flex:2">다음 스캔 &gt;&gt;</button><button class="b bw" id="bSum" style="flex:1">마감</button>')}
+    btns('<button class="b bp" id="bNx" style="flex:2">다음 스캔</button><button class="b bw" id="bSum" style="flex:1">마감</button>')}
   else{ST.st='bad';sBad();
-    panel('#FDECEC','<div style="font-size:150px;line-height:1;color:#B42318;font-weight:800">✕</div><div style="font-size:24px;font-weight:800;color:#B42318;margin-top:6px">미집계 · 상차 보류</div><div style="font-size:15px;color:#55545A;margin-top:8px;line-height:1.5">'+(j.k?'읽은 값 <b>'+esc(j.k)+'</b> · 이 차는 <b style="color:#5F0080">'+esc(ST.exp)+'</b>':ST.pf+' 권역지 QR이 아니에요<br>읽은 값 '+esc(j.raw.slice(0,24)))+'</div><div style="font-size:15px;color:#55545A;margin-top:4px">권역과 라벨을 다시 확인해 주세요 · 일치 '+ST.qn+'개 그대로</div>');
-    btns('<button class="b bk" id="bNx" style="flex:2">다시 스캔</button><button class="b bw" id="bSum" style="flex:1">마감</button>')}
+    panel('<div class="tile" style="background:#C8261C">'+(j.z||'?')+'</div><div class="rt" style="color:#B42318">불일치 · 보류</div><div class="rs">'+(j.z?'읽은 QR <b>'+ZN(j.z)+'</b><br>이 차는 <b style="color:#5F0080">'+ZN(ST.pf)+'</b>':'원창 권역 QR이 아니에요<br><span style="font-size:15px">읽은 값 '+esc(j.raw.slice(0,24))+'</span>')+'</div><div class="rs" style="font-size:16px;margin-top:4px">세지 않았어요 · 일치 '+ST.qn+'개 그대로</div>');
+    btns('<button class="b bp" id="bNx" style="flex:2">다시 스캔</button><button class="b bw" id="bSum" style="flex:1">마감</button>')}
   $('bNx').onclick=next;$('bSum').onclick=sumSt;sub()}
-function undo(){if(ST.st!=='ok'||!ST.undo||ST.qn<=0)return;ST.undo=0;ST.qn--;ST.tot=Math.max(0,ST.tot-1);if(!ST.qn)ST.exp='';save();var b=$('bUn');b.disabled=true;b.textContent='취소했어요';b.style.opacity='.6';$('okN').textContent=ST.qn;sub()}
+function undo(){if(ST.st!=='ok'||!ST.undo||ST.qn<=0)return;ST.undo=0;ST.qn--;ST.tot=Math.max(0,ST.tot-1);if(!ST.qn)ST.exp='';save();var b=$('bUn');b.disabled=true;b.textContent='취소했어요';b.style.opacity='.55';var r=document.querySelector('#res .rs b');if(r)r.textContent=ST.qn+'개';sub()}
 /* 다음 스캔: 방금 찍은 QR이 화면에 남아 있어도 다시 세지 않게, QR이 한 번 안 보인 뒤부터 읽어요 */
 function next(){ST.block=1;scanSt()}
 function sumSt(){ST.st='sum';
-  panel('#fff','<div style="width:100%;max-width:360px;background:#F6EEFA;border-radius:18px;padding:18px 18px 20px;text-align:left"><div style="font-size:15px;font-weight:800;color:#1D7B3A">✓ QR 검수 완료</div><div style="font-size:19px;font-weight:800;margin-top:6px">'+label()+' '+(ST.pf==='D'?'D 직발':'T막차')+(ST.exp?' · '+esc(ST.exp):'')+'</div><div style="font-size:40px;font-weight:800;color:#5F0080;margin-top:4px">총 '+ST.qn+'개</div><div style="font-size:14px;color:#55545A;margin-top:4px">QR이 일치한 파레트만 셌어요'+(ST.tot!==ST.qn?' · 제지 포함 전체 '+ST.tot:'')+'</div></div>'
-    +'<div style="display:flex;gap:10px;width:100%;max-width:360px;margin-top:14px"><button id="bGo" style="flex:1;height:52px;font-size:16px;font-weight:800;border-radius:14px;background:#fff;color:#141217;border:1px solid #D4D4D8">이어서 스캔</button><button id="bRe" style="flex:1;height:52px;font-size:16px;font-weight:800;border-radius:14px;background:#FDF2F2;color:#B42318;border:1px solid #F3C1C1">처음부터 다시</button></div>');
+  panel('<div style="width:100%;max-width:380px;text-align:left"><div style="font-size:17px;font-weight:800;color:#1D7B3A">✓ QR 검수 완료</div><div style="font-size:21px;font-weight:800;margin-top:8px;letter-spacing:-.3px">'+label()+' · '+ZN(ST.pf)+'</div><div style="font-size:64px;font-weight:900;color:#5F0080;letter-spacing:-2px;line-height:1.1;margin-top:4px">'+ST.qn+'<span style="font-size:22px;color:#8E8E93;letter-spacing:0;margin-left:4px">개</span></div><div style="font-size:17px;font-weight:600;color:#55545A;margin-top:2px">QR이 일치한 파레트만 셌어요'+(ST.tot!==ST.qn?'<br>제지 포함 전체 '+ST.tot:'')+'</div>'
+    +'<div style="display:flex;gap:10px;margin-top:22px"><button class="b bw" id="bGo" style="flex:1;height:54px;font-size:18px">이어서 스캔</button><button class="b bd" id="bRe" style="flex:1;height:54px;font-size:18px">처음부터 다시</button></div></div>');
   $('bGo').onclick=next;$('bRe').onclick=reset;
   btns('<button class="b bp" id="bBack" style="flex:1">원창 웹앱으로 돌아가기</button>');$('bBack').onclick=goBack}
 function reset(){if(!confirm('이 차의 QR 수량 '+ST.qn+'개를 지우고 0개부터 다시 찍을까요?'))return;ST.tot=Math.max(0,ST.tot-ST.qn);ST.qn=0;ST.exp='';save();next()}
-function goBack(){var go=function(){try{window.close()}catch(e){}setTimeout(function(){syncTx('이 탭을 닫고 원창 웹앱으로 돌아가 주세요 · 수량은 저장돼 있어요','#141217')},400)};
-  if(SV.busy||SV.want){syncTx('저장 마무리 중…','#8A8A90');var n=0,iv=setInterval(function(){n++;if(!(SV.busy||SV.want)||n>40){clearInterval(iv);go()}},250)}else go()}
+function goBack(){var go=function(){try{window.close()}catch(e){}setTimeout(function(){syncTx('이 탭을 닫고 원창 웹앱으로 돌아가 주세요 · 수량은 저장돼 있어요','#111')},400)};
+  if(SV.busy||SV.want){syncTx('저장 마무리 중…','#8E8E93');var n=0,iv=setInterval(function(){n++;if(!(SV.busy||SV.want)||n>40){clearInterval(iv);go()}},250)}else go()}
 
 /* ---------- 카메라 (실시간) ---------- */
 function cam(){var v=$('v'),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
@@ -124,7 +140,7 @@ function cam(){var v=$('v'),cv=document.createElement('canvas'),g=cv.getContext(
         else if(window.jsQR){var md=n%3,sx=0,sy=0,sw=w,sh=h;if(md!==1){var q=Math.round(Math.min(w,h)*0.75);sx=Math.round((w-q)/2);sy=Math.round((h-q)/2);sw=q;sh=q}var sc=Math.min(1,(md===1?800:900)/Math.max(sw,sh));cv.width=Math.round(sw*sc);cv.height=Math.round(sh*sc);g.drawImage(v,sx,sy,sw,sh,0,0,cv.width,cv.height);var r=window.jsQR(g.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:md===2?'attemptBoth':'dontInvert'});if(r&&r.data)got(r.data)}}
       requestAnimationFrame(tick)};requestAnimationFrame(tick)})
   .catch(function(e){camFail(e&&e.name==='NotAllowedError'?'카메라 사용이 허용되지 않았어요 · 주소창의 자물쇠(설정)에서 카메라를 허용하고 새로고침해 주세요':'카메라를 열 수 없어요 · 다른 카메라 앱을 닫고 다시 시도해 주세요')})}
-function camFail(t){ST.cam=false;var m=$('msg');m.style.color='#fff';m.innerHTML=esc(t)+'<br><button id="bRt" style="margin-top:12px;height:44px;padding:0 18px;border-radius:12px;border:0;background:#fff;color:#141217;font-size:16px;font-weight:800">다시 시도</button>';$('bRt').onclick=function(){location.reload()}}
+function camFail(t){ST.cam=false;var m=$('msg');m.style.color='#fff';m.innerHTML=esc(t)+'<br><button id="bRt" style="margin-top:14px;height:50px;padding:0 22px;border-radius:14px;border:0;background:#fff;color:#5F0080;font-size:18px;font-weight:800">다시 시도</button>';$('bRt').onclick=function(){location.reload()}}
 /* 블루투스 스캐너 (키보드처럼 입력되는 것) */
 (function(){var buf='',t0=0;document.addEventListener('keydown',function(e){var cd=e.code||'',ch='';if(/^Key[A-Z]$/.test(cd))ch=cd.slice(3);else if(/^(Digit|Numpad)\d$/.test(cd))ch=cd.slice(-1);else if(cd==='Minus'||cd==='NumpadSubtract')ch='-';else if(e.key&&e.key.length===1&&/[A-Za-z0-9-]/.test(e.key))ch=e.key.toUpperCase();
   var now=Date.now();if(now-t0>300)buf='';t0=now;if(cd==='Enter'||cd==='NumpadEnter'||e.key==='Enter'){var v=buf;buf='';if(v.length<3)return;e.preventDefault();sInit();if(ST.st==='ok'||ST.st==='bad'){ST.block=0;scanSt()}if(ST.st==='scan'){ST.block=0;hit(v)}return}if(ch){buf+=ch;if(buf.length>40)buf=buf.slice(-40)}},true)})();
@@ -135,10 +151,10 @@ document.addEventListener('wheel',function(e){e.preventDefault()},{passive:false
 
 /* ---------- 시작 ---------- */
 function start(){api('init',{},function(r){ST.pf=r.pf;ST.exp=r.exp;ST.qn=r.qn;ST.tot=r.tot;ST.jeji=r.jeji;ST.rnd=r.rnd;ST.ho=r.ho;
-    document.title=(r.pf==='D'?'D 직발':'T막차')+' QR · '+label();$('ttl').textContent=(r.pf==='D'?'D 직발':'T막차')+' QR';
-    if(r.done){ST.st='done';panel('#fff','<div style="font-size:22px;font-weight:800">이미 출차한 차량이에요</div><div style="font-size:15px;color:#55545A;margin-top:8px">'+label()+' · 수량을 바꿀 수 없어요</div>');btns('<button class="b bp" id="bBack" style="flex:1">원창 웹앱으로 돌아가기</button>');$('bBack').onclick=goBack;sub();return}
-    scanSt();syncTx(r.qn?'이어서 찍어요 · 지금 일치 '+r.qn+'개':'첫 장이 이 차의 기준 번호가 돼요','#8A8A90');cam()},
-  function(e){ST.st='err';panel('#fff','<div style="font-size:20px;font-weight:800;color:#B42318">열 수 없어요</div><div style="font-size:15px;color:#55545A;margin-top:8px;line-height:1.5">'+esc(e)+'</div><button id="bRt" style="margin-top:16px;height:48px;padding:0 20px;border-radius:12px;border:0;background:#141217;color:#fff;font-size:16px;font-weight:800">다시 시도</button>');$('bRt').onclick=function(){location.reload()};$('sub').textContent='';btns('')})}
+    document.title=ZN(r.pf)+' QR · '+label();$('ttl').textContent=ZN(r.pf)+' QR 검수';
+    if(r.done){ST.st='done';panel('<div class="rt">이미 출차한 차량이에요</div><div class="rs">'+label()+' · 수량을 바꿀 수 없어요</div>');btns('<button class="b bp" id="bBack" style="flex:1">원창 웹앱으로 돌아가기</button>');$('bBack').onclick=goBack;sub();return}
+    scanSt();syncTx(r.qn?'이어서 찍어요 · 지금 일치 '+r.qn+'개':ZN(r.pf)+' QR만 셀게요','#8E8E93');cam()},
+  function(e){ST.st='err';panel('<div class="rt" style="color:#B42318">열 수 없어요</div><div class="rs">'+esc(e)+'</div><button class="b bp" id="bRt" style="margin-top:20px;padding:0 28px">다시 시도</button>');$('bRt').onclick=function(){location.reload()};$('sub').textContent='';btns('')})}
 start();
 })();
 </script>
